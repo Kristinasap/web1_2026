@@ -6,28 +6,19 @@ a {
 }
 
 body {
-    position: relative;
     margin: 0;
     padding: 20px 0 0 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     box-sizing: border-box;
-}
-
-body::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 900px;
-    z-index: -1;
     background-color: #f2f4f7;
     background-image: url(../img/background.png);
     background-position: top right;
+    background-size: auto, 100% 900px;
     background-repeat: no-repeat;
 }
+
 
 .main_section {
     min-height: 804px;
