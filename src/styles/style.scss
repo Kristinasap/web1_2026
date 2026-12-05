@@ -367,12 +367,6 @@ body {
     }
 }
 
-main section[id], .footer {
-    @media (max-width: 768px) {
-        scroll-margin-top: 106px;
-    }
-}
-
 .header_title {
     font-size: 20px;
     color: $blue;
@@ -915,4 +909,692 @@ main section[id], .footer {
     text-decoration-color: #9BB9FF;
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
+}
+
+main [id], .footer {
+    scroll-margin-top: 110px;
+}
+
+.developed, .projects, .discuss, .application, .team, .contacts, .faq {
+    padding: 72px 108px;
+    color: $dark;
+    font-family: "SF Pro Regular", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+
+    @media (max-width: 1200px) {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    @media (max-width: 768px) {
+        padding: 44px 32px;
+    }
+
+    @media (max-width: 425px) {
+        padding: 36px 20px;
+    }
+}
+
+.developed_title, .projects_title, .discuss_left_case_title, .application_title,
+.team_title, .contacts_text_title, .faq_title {
+    margin: 0 0 24px;
+    font-family: "Inter-Bold", sans-serif;
+    font-size: 36px;
+    line-height: 1.2;
+
+    @media (max-width: 768px) {
+        font-size: 28px;
+    }
+
+    @media (max-width: 425px) {
+        font-size: 24px;
+    }
+}
+
+.developed_title {
+    max-width: 500px;
+}
+
+.industries_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 12px;
+        margin-top: 24px;
+    }
+
+    @media (max-width: 425px) {
+        font-size: 14px;
+    }
+}
+
+.industries_list_element, .projects_article_tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    @media (max-width: 425px) {
+        gap: 8px;
+    }
+}
+
+.industries_list_img {
+    width: 52px;
+    height: 52px;
+
+    @media (max-width: 425px) {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+.projects {
+    @media (max-width: 425px) {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.projects_description {
+    max-width: 520px;
+    margin: 0 0 24px;
+}
+
+.projects_controls, .projects_list {
+    display: flex;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+}
+
+.projects_controls {
+    justify-content: space-between;
+
+    @media (max-width: 425px) {
+        display: contents;
+    }
+}
+
+.projects_list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    li {
+        padding: 8px 0;
+    }
+}
+
+.projects_selected {
+    border-bottom: 2px solid $blue;
+    font-family: "SF Pro Semibold", sans-serif;
+}
+
+.projects_link, .discuss_form_button, .contacts_form_button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background-color: $blue;
+    color: #FFFFFF;
+    text-align: center;
+    font-family: "SF Pro Semibold", sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.projects_link {
+    @media (max-width: 425px) {
+        order: 1;
+        align-self: flex-start;
+        margin-top: 24px;
+    }
+}
+
+.projects_article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 48px;
+    align-items: center;
+    margin-top: 32px;
+
+    @media (max-width: 768px) {
+        column-gap: 20px;
+    }
+
+    @media (max-width: 425px) {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 24px;
+    }
+}
+
+.projects_article_title {
+    grid-column: 1;
+    margin: 0;
+    font-family: "Inter-Bold", sans-serif;
+    font-size: 32px;
+}
+
+.projects_article > :not(.projects_image) {
+    grid-column: 1;
+}
+
+.projects_image {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    width: 100%;
+
+    @media (max-width: 425px) {
+        order: -1;
+        margin: 0 0 20px;
+    }
+}
+
+.projects_article_sub_description {
+    color: $blue;
+}
+
+.projects_article_tag_image {
+    width: 22px;
+}
+
+.projects_article_statics {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 4px 24px;
+    margin: 24px 0;
+
+    > * {
+        margin: 0;
+    }
+}
+
+.projects_article_statics_title {
+    font-family: "Inter-Bold", sans-serif;
+    font-size: 22px;
+}
+
+.projects_download_image {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.download_image_item {
+    width: 128px;
+    height: auto;
+}
+
+.discuss, .contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background-color: $blue;
+    background-image: url(../img/Fr.png);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #FFFFFF;
+
+    @media (max-width: 768px) {
+        gap: 24px;
+    }
+}
+
+.discuss {
+    box-sizing: border-box;
+    min-height: 350px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.discuss_left_case_description {
+    max-width: 410px;
+    margin: 0;
+}
+
+.discuss_form, .contacts_form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 24px;
+    background-color: #FFFFFF;
+    color: $dark;
+    border-radius: 12px;
+
+    @media (max-width: 425px) {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}
+
+.discuss_form_item, .contacts_form_item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: #667085;
+    font-size: 13px;
+
+    input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 6px 0 8px;
+        border: 0;
+        border-bottom: 1px solid #D0D5DD;
+        font-family: "SF Pro Regular", sans-serif;
+        font-size: 16px;
+
+        &::placeholder {
+            color: #000000;
+            opacity: 1;
+        }
+    }
+}
+
+.discuss_form_button, .contacts_form_button {
+    grid-column: 2;
+    justify-self: end;
+
+    @media (max-width: 425px) {
+        grid-column: 1;
+        justify-self: stretch;
+    }
+}
+
+.application {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: column;
+    grid-template-rows: auto repeat(3, auto);
+    gap: 24px 8%;
+    background-color: #FFFFFF;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-auto-flow: row;
+        gap: 16px;
+    }
+}
+
+.application_title {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.application_item {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(16, 24, 40, 0.1);
+
+    @media (max-width: 425px) {
+        padding: 18px;
+    }
+}
+
+.application_item_image {
+    width: 40px;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+.application_item_title {
+    display: inline;
+    font-family: "SF Pro Semibold", sans-serif;
+    font-size: 20px;
+}
+
+.application_description {
+    margin: 12px 0 0;
+}
+
+.application_number {
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    z-index: -1;
+    color: $light;
+    font-family: "Inter-Bold", sans-serif;
+    font-size: 176px;
+    line-height: 1;
+
+    @media (max-width: 425px) {
+        top: -8px;
+        right: 8px;
+        font-size: 152px;
+    }
+}
+
+.team {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "intro image"
+        "stats image"
+        "text image";
+    align-content: center;
+    gap: 40px 32px;
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "intro"
+            "image"
+            "stats"
+            "text";
+        gap: 32px;
+    }
+
+    @media (max-width: 425px) {
+        gap: 24px;
+    }
+}
+
+.team_intro {
+    grid-area: intro;
+}
+
+.team_description {
+    margin: 0;
+}
+
+.team_description_bottom {
+    grid-area: text;
+}
+
+.team_metrics {
+    grid-area: stats;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 16px;
+}
+
+.team_stats_title {
+    margin: 0;
+    font-family: "Inter-Bold", sans-serif;
+    font-size: 48px;
+    white-space: nowrap;
+
+    @media (max-width: 1200px) {
+        font-size: 36px;
+    }
+
+    @media (max-width: 425px) {
+        font-size: 28px;
+    }
+}
+
+.team_stats_description {
+    margin: 8px 0 0;
+    color: #667085;
+
+    @media (max-width: 425px) {
+        font-size: 13px;
+    }
+}
+
+.video_figure {
+    grid-area: image;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+    }
+}
+
+.contacts {
+    grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+    grid-template-areas:
+        "title image"
+        "form image";
+    gap: 40px 64px;
+    padding-top: 40px;
+    padding-bottom: 30px;
+
+    @media (max-width: 1200px) {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        column-gap: 32px;
+    }
+
+    @media (max-width: 768px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+        grid-template-areas:
+            "title title"
+            "form image";
+        gap: 32px;
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+
+    @media (max-width: 425px) {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "image"
+            "form";
+        gap: 24px;
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+}
+
+.contacts_text_title {
+    grid-area: title;
+    align-self: end;
+    max-width: 580px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.contacts_form {
+    grid-area: form;
+    align-self: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 32px 24px;
+    padding: 40px 24px 24px;
+
+    @media (max-width: 768px) {
+        align-self: end;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px 24px;
+    }
+
+    @media (max-width: 425px) {
+        gap: 24px;
+        padding: 24px 20px;
+    }
+}
+
+.contacts_form_email {
+    grid-column: 1 / -1;
+}
+
+.contacts_form_button {
+    grid-column: 1 / -1;
+    width: 224px;
+    max-width: 100%;
+    margin-top: 4px;
+
+    @media (max-width: 768px) {
+        width: 100%;
+        justify-self: stretch;
+    }
+}
+
+.contacts_image {
+    grid-area: image;
+    align-self: center;
+    justify-self: center;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+
+    @media (max-width: 768px) {
+        align-self: end;
+    }
+
+    @media (max-width: 425px) {
+        width: 200px;
+    }
+}
+
+.country_img {
+    position: absolute;
+    bottom: 8px;
+    width: 20px;
+}
+
+#num, #contacts_phone_field {
+    padding-left: 26px;
+}
+
+.faq {
+    background-color: #FFFFFF;
+}
+
+.faq_title {
+    margin-bottom: 40px;
+
+    @media (max-width: 425px) {
+        margin-bottom: 28px;
+    }
+}
+
+.faq_list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 24px;
+
+    @media (max-width: 768px) {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.faq_column {
+    border-bottom: 1px solid #EAECF0;
+
+    @media (max-width: 768px) {
+        display: contents;
+    }
+}
+
+.faq_list_item {
+    padding: 28px 0;
+    border-top: 1px solid #EAECF0;
+
+    @media (max-width: 425px) {
+        padding: 18px 0;
+    }
+}
+
+.faq_list_item_timing {
+    @media (max-width: 768px) {
+        order: -1;
+    }
+}
+
+.faq_list_item_confidentiality {
+    @media (max-width: 768px) {
+        order: 1;
+        border-bottom: 1px solid #EAECF0;
+    }
+}
+
+.faq_list_item_questions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding-right: 72px;
+    list-style: none;
+    cursor: pointer;
+    font-family: "SF Pro Semibold", sans-serif;
+    font-size: 19px;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &::after {
+        content: "+";
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        color: $blue;
+        background-color: #FFFFFF;
+        box-shadow: 0 2px 6px rgba(16, 24, 40, 0.1);
+        font-family: "SF Pro Regular", sans-serif;
+        font-size: 36px;
+        line-height: 1;
+    }
+
+    .faq_list_item[open] & {
+        min-height: 26px;
+
+        &::after {
+            content: "×";
+            color: #98A2B3;
+            background-color: transparent;
+            box-shadow: none;
+            font-size: 30px;
+        }
+    }
+
+    @media (max-width: 425px) {
+        min-height: 44px;
+        padding-right: 52px;
+        font-size: 16px;
+
+        &::after {
+            width: 42px;
+            height: 42px;
+            font-size: 28px;
+        }
+    }
+}
+
+.faq_list_item_answer {
+    max-width: 520px;
+    margin: 20px 56px 0 0;
+    font-size: 15px;
+    line-height: 1.35;
+
+    @media (max-width: 425px) {
+        margin-right: 26px;
+        font-size: 14px;
+    }
 }
