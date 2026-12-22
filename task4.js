@@ -10,7 +10,7 @@ function twoSumm(nums, tsrget) {
 }
 
 const nums = [2,7,11,15]; 
-const target = 9
+const target = 4
 
 const result = twoSumm(nums, target);
 console.log(result)
