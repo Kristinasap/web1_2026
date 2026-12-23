@@ -1,38 +1,9 @@
-.menu-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 36px;
-    cursor: pointer;
+@import "assets/style/index.css";
+
+body {
+    margin: 0;
 }
 
-.children {
-    padding-left: 24px;
-}
-
-.menu-item.closed > .children {
-    display: none;
-}
-
-.arrow {
-    width: 16px;
-    height: 16px;
-}
-
-.menu-item.closed > .menu-row > .arrow {
-    transform: rotate(-90deg);
-}
-
-.folder {
-    width: 24px;
-}
-
-.folder::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: 0;
-    width: 8px;
-    height: 4px;
-    
+html {
+    font-family: 'HelveticaNeueCyr', sans-serif;
 }
