@@ -58,50 +58,67 @@ export const TicTacToe = {
         }
 
         // изменение значения элемента в матрице
-        this.setBlockValue(event.target)
-        // изменение значения элемента в дом дереве
-        this.setBlockDom(event.target)
-        
-        // проверка на победу
-        if (this.checkForWin()) {
-          // изменение статуса игры
-          this.setGameEndStatus()
-        }
+            this.setBlockValue(event.target)
 
-        // проверка на наличие пустых блоков
-        if (!this.checkHasEmptyBlocks()) {
-          // изменение статуса игры
-          this.setGameEndStatus()
+            // изменение значения элемента в DOM-дереве
+            this.setBlockDom(event.target)
 
-          setTimeout(() => {
-            alert('Конец игры')
-          })
-          return
-        }
+            // проверка на победу
+            if (this.checkForWin()) {
 
-        // проверка статуса игры
-        if (this.isGameEnd) {
-          // вывод информации о победителе
-          setTimeout(() => {
-            alert('Победил ' + this.getCurrentTurnValue())
-          })
-        } else {
-          // изменить значение текущего хода в объекте
-          this.changeTurnValue()
-          // изменить значение текущего хода в дом дереве
-          if (this.onMove) {
-            this.onMove(this.isXTurn)
-          }
-        }
-      })
+                // изменение статуса игры
+                this.setGameEndStatus()
+
+                // получение символа победителя
+                const winner = this.getCurrentTurnValue()
+
+                // вывод информации о победителе
+                setTimeout(() => {
+                    alert('Победил ' + winner)
+                }, 0)
+
+                return
+            }
+
+            // проверка на наличие пустых ячеек
+            if (!this.checkHasEmptyBlocks()) {
+
+                // изменение статуса игры
+                this.setGameEndStatus()
+
+                // вывод информации о ничьей
+                setTimeout(() => {
+                    alert('Ничья!')
+                }, 0)
+
+                return
+            }
+
+            // изменение значения текущего хода в объекте
+            this.changeTurnValue()
+
+            // изменение значения текущего хода в DOM-дереве
+            if (this.onMove) {
+                this.onMove(this.isXTurn)
+            }
+        })
     })
-  },
+},
 
   /**
    * Проверка на наличие пустых блоков
    * @returns {boolean} - true если есть пустые блоки, false - если нет
    */
   checkHasEmptyBlocks() {
+    for (const row of this.matrix) {
+        for (const cell of row) {
+            if (cell === null) {
+                return true;
+            }
+        }
+    }
+
+    return false;
   },
 
   /**
@@ -116,6 +133,15 @@ export const TicTacToe = {
    * Сброс данных и очищение дом дерева
    */
   restartGame() {
+    this.isGameEnd = false;
+    this.isXTurn = true;
+
+    this.boxes.forEach(box => {
+        this.setBlockValue(box, true);
+        this.setBlockDom(box, true);
+    });
+
+    this.onMove(this.isXTurn);
   },
   
   /**
@@ -148,6 +174,13 @@ export const TicTacToe = {
    * @param {boolean?} clear - если true - отчистить ячейку в матрице
    */
   setBlockValue(target, clear) {
+     const [row, col] = this.getBlockPosition(target);
+
+    if (clear) {
+        this.matrix[row - 1][col - 1] = null;
+    } else {
+        this.matrix[row - 1][col - 1] = this.getCurrentTurnValue();
+    }
   },
 
   /**
@@ -158,6 +191,11 @@ export const TicTacToe = {
    * @param {boolean?} clear - если true - отчистить target
    */
   setBlockDom(target, clear) {
+    if (clear) {
+        target.innerText = "";
+    } else {
+        target.innerText = this.getCurrentTurnValue();
+    }
   },
 
   /**
@@ -165,12 +203,18 @@ export const TicTacToe = {
    * @returns {string} Текущий ход 'X' или 'O'
    */
   getCurrentTurnValue() {
+    if (this.isXTurn) {
+        return "X";
+    } else {
+        return "O";
+    }
   },
 
   /**
    * Изменение текущего хода в данных
    */
   changeTurnValue() {
+    this.isXTurn = !this.isXTurn;
   },
 
   /**
@@ -197,5 +241,6 @@ export const TicTacToe = {
    * Установить статус об окончании игры
    */
   setGameEndStatus() {
+    this.isGameEnd = true;
   }
 }
